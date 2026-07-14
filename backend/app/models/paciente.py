@@ -13,5 +13,6 @@ class Paciente(Base, TimestampMixin):
     nome: Mapped[str] = mapped_column(String(150), nullable=False)
     cpf: Mapped[str | None] = mapped_column(String(14), nullable=True)
     data_nascimento: Mapped[date | None] = mapped_column(Date, nullable=True)
+
     clinica: Mapped["Clinica"] = relationship(back_populates="pacientes")
     atendimentos: Mapped[list["Atendimento"]] = relationship(back_populates="paciente")

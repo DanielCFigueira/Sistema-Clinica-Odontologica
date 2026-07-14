@@ -28,8 +28,8 @@ class TaxaMaquininha(Base, TimestampMixin):
         SAEnum(FormaPagamentoCartao, name="forma_pagamento_cartao"), nullable=False
     )
     parcelas: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
-    taxa_percentual: Mapped[Decimal] = mapped_column(Numeric(5,4), nullable=False)
+    taxa_percentual: Mapped[Decimal] = mapped_column(Numeric(5, 4), nullable=False)
     vigencia_inicio: Mapped[date] = mapped_column(Date, nullable=False)
     vigencia_fim: Mapped[date | None] = mapped_column(Date, nullable=True)
 
-    Clinica: Mapped["Clinica"] = relationship(back_populates="taxas_maquininha")
+    clinica: Mapped["Clinica"] = relationship(back_populates="taxas_maquininha")

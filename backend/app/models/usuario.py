@@ -1,10 +1,10 @@
-import enum 
+import enum
 from sqlalchemy import Boolean, ForeignKey, String
 from sqlalchemy import Enum as SAEnum
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.database import Base
 from app.models.base import TimestampMixin
- 
+
 class PerfilUsuario(str, enum.Enum):
     ADMIN = "admin"
     RECEPCIONISTA = "recepcionista"
@@ -12,7 +12,7 @@ class PerfilUsuario(str, enum.Enum):
 
 
 class Usuario(Base, TimestampMixin):
-    __tablename__ = 'usuarios'
+    __tablename__ = "usuarios"
 
     id: Mapped[int] = mapped_column(primary_key=True)
     clinica_id: Mapped[int] = mapped_column(ForeignKey("clinicas.id"), nullable=False, index=True)
@@ -23,5 +23,6 @@ class Usuario(Base, TimestampMixin):
         SAEnum(PerfilUsuario, name="perfil_usuario"), nullable=False
     )
     ativo: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true")
+
     clinica: Mapped["Clinica"] = relationship(back_populates="usuarios")
     dentista: Mapped["Dentista | None"] = relationship(back_populates="usuario", uselist=False)

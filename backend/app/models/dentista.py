@@ -9,6 +9,7 @@ class TipoDentista(str, enum.Enum):
     CLINICO_GERAL = "clinico_geral"
     ESPECIALISTA = "especialista"
 
+
 class Dentista(Base, TimestampMixin):
     __tablename__ = "dentistas"
 
@@ -17,18 +18,16 @@ class Dentista(Base, TimestampMixin):
     tipo: Mapped[TipoDentista] = mapped_column(
         SAEnum(TipoDentista, name="tipo_dentista"), nullable=False
     )
-
     especialidade: Mapped[str | None] = mapped_column(String(100), nullable=True)
-    usuario: Mapped["Usuario"] = relationship(back_populates="dentista")
 
+    usuario: Mapped["Usuario"] = relationship(back_populates="dentista")
     metas: Mapped[list["MetaDentista"]] = relationship(back_populates="dentista")
 
     procedimentos_vendidos: Mapped[list["AtendimentoProcedimento"]] = relationship(
         foreign_keys="AtendimentoProcedimento.dentista_vendedor_id",
-        back_populates="dentista_vendedor"
+        back_populates="dentista_vendedor",
     )
-
     procedimentos_executados: Mapped[list["AtendimentoProcedimento"]] = relationship(
         foreign_keys="AtendimentoProcedimento.dentista_executor_id",
-        back_populates="dentista_executor"
+        back_populates="dentista_executor",
     )

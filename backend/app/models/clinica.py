@@ -15,7 +15,5 @@ class Clinica(Base, TimestampMixin):
     pacientes: Mapped[list["Paciente"]] = relationship(back_populates="clinica")
     procedimentos: Mapped[list["Procedimento"]] = relationship(back_populates="clinica")
     configuracoes_financeiras: Mapped[list["ConfigFinanceira"]] = relationship(back_populates="clinica")
-    taxas_maquininha: Mapped[list[TaxaMaquininha]] = relationship(back_populates="clinica")
+    taxas_maquininha: Mapped[list["TaxaMaquininha"]] = relationship(back_populates="clinica")
     atendimentos: Mapped[list["Atendimento"]] = relationship(back_populates="clinica")
-
-    

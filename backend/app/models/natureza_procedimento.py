@@ -9,4 +9,5 @@ class NaturezaProcedimento(Base, TimestampMixin):
     id: Mapped[int] = mapped_column(primary_key=True)
     codigo: Mapped[str] = mapped_column(String(30), nullable=False, unique=True)
     descricao: Mapped[str] = mapped_column(String(150), nullable=False)
+
     procedimentos: Mapped[list["Procedimento"]] = relationship(back_populates="natureza")

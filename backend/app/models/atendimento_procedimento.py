@@ -6,12 +6,10 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.database import Base
 from app.models.base import TimestampMixin
 
-
 class StatusExecucao(str, enum.Enum):
     PENDENTE = "pendente"
     EXECUTADO = "executado"
     CANCELADO = "cancelado"
-
 
 class AtendimentoProcedimento(Base, TimestampMixin):
     __tablename__ = "atendimento_procedimentos"
@@ -23,7 +21,6 @@ class AtendimentoProcedimento(Base, TimestampMixin):
     dentista_vendedor_id: Mapped[int | None] = mapped_column(ForeignKey("dentistas.id"), nullable=True)
     dentista_executor_id: Mapped[int | None] = mapped_column(ForeignKey("dentistas.id"), nullable=True)
 
-    # --- campos snapshot: calculados uma vez e nunca recalculados ---
     valor_procedimento: Mapped[Decimal] = mapped_column(Numeric(10, 2), nullable=False)
     comissao_vendedor: Mapped[Decimal] = mapped_column(Numeric(10, 2), nullable=False, default=0)
     comissao_executor: Mapped[Decimal] = mapped_column(Numeric(10, 2), nullable=False, default=0)
