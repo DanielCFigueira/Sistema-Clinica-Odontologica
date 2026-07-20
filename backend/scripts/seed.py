@@ -83,7 +83,7 @@ try:
         vigencia_inicio=date(2026, 1, 1),
         vigencia_fim=None
     )
-    db.add_all(config)
+    db.add(config)
 
     taxas = [
         TaxaMaquininha(clinica_id=clinica.id, bandeira=Bandeira.VISA, forma_pagamento=FormaPagamentoCartao.DEBITO, parcelas=1, taxa_percentual=0.0150, vigencia_inicio=date(2026, 1, 1)),
