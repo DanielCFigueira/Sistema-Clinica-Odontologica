@@ -1,3 +1,8 @@
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 import os
 import re
 from datetime import datetime
@@ -16,11 +21,6 @@ from app.models.atendimento_pagamento import AtendimentoPagamento, FormaPagament
 from app.models.configuracao_financeira import ConfigFinanceira, CenarioComissao
 from app.core.security import hash_senha
 import ast
-import sys
-from pathlib import Path
-
-# Permite rodar o script independentemente do diretório atual
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 def parse_sql_values(values_str):
     """Parses a MySQL VALUES string into a list of tuples."""
