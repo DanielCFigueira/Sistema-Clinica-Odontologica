@@ -1,7 +1,7 @@
 import enum
 from datetime import datetime
 from decimal import Decimal
-from sqlalchemy import DateTime, ForeignKey, Numeric
+from sqlalchemy import DateTime, ForeignKey, Numeric, String
 from sqlalchemy import Enum as SAEnum
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.database import Base
@@ -25,7 +25,8 @@ class Atendimento(Base, TimestampMixin):
         default=StatusPagamentoAtendimento.PENDENTE,
     )
     valor_total: Mapped[Decimal] = mapped_column(Numeric(10, 2), nullable=False)
-    valor_liquido_clinica: Mapped[Decimal] = mapped_column(Numeric(10, 2), nullable=False)
+    valor_liquido_clinica: Mapped[Decimal] = mapped_column(Numeric(10, 2), nullable=False, default=0)
+    observacoes: Mapped[str | None] = mapped_column(String(500), nullable=True)
 
     clinica: Mapped["Clinica"] = relationship(back_populates="atendimentos")
     paciente: Mapped["Paciente"] = relationship(back_populates="atendimentos")

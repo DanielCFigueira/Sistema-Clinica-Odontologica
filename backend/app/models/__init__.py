@@ -1,5 +1,5 @@
 from app.models.atendimento import Atendimento, StatusPagamentoAtendimento
-from app.models.atendimento_pagamento import AtendimentoPagamento
+from app.models.atendimento_pagamento import AtendimentoPagamento, FormaPagamento
 from app.models.atendimento_procedimento import AtendimentoProcedimento, StatusExecucao
 from app.models.clinica import Clinica
 from app.models.configuracao_financeira import CenarioComissao, ConfigFinanceira
@@ -14,6 +14,7 @@ from app.models.usuario import PerfilUsuario, Usuario
 __all__ = [
     "Atendimento", "StatusPagamentoAtendimento",
     "AtendimentoPagamento",
+    "FormaPagamento",
     "AtendimentoProcedimento", "StatusExecucao",
     "Clinica",
     "CenarioComissao", "ConfigFinanceira",
