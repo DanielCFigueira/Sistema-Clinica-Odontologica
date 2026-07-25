@@ -38,7 +38,7 @@ export default function Configuracoes() {
     queryFn: async () => (await api.get(`/configuracoes/taxas?clinica_id=${clinicaId}`)).data
   });
 
-  const { data: configFinanceira, isLoading: loadingConfig } = useQuery({
+  useQuery({
     queryKey: ['configFinanceira', clinicaId],
     queryFn: async () => (await api.get(`/configuracoes/financeira?clinica_id=${clinicaId}`)).data
   });

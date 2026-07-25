@@ -199,9 +199,9 @@ def adicionar_pagamento(
             data_referencia=atendimento.data_atendimento.date()
         )
         
-        atend_proc.comissao_executor_snapshot += resultado_comissao.comissao_executor
-        atend_proc.comissao_vendedor_snapshot += resultado_comissao.comissao_vendedor
-        atend_proc.valor_clinica_snapshot += resultado_comissao.valor_clinica
+        atend_proc.comissao_executor_snapshot += resultado_comissao["comissao_executor"]
+        atend_proc.comissao_vendedor_snapshot += resultado_comissao["comissao_vendedor"]
+        atend_proc.valor_clinica_snapshot += resultado_comissao["valor_clinica"]
 
     db.commit()
     db.refresh(pagamento)

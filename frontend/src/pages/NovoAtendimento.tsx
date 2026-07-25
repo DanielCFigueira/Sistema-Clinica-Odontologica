@@ -102,6 +102,7 @@ export default function NovoAtendimento() {
       }
     },
     onSuccess: () => {
+      queryClient.invalidateQueries({queryKey: ['atendimentos']});
       setSucesso(true);
       setProcedimentosAdd([]);
       setPacienteId('');

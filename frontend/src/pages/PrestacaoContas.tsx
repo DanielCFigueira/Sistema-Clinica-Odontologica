@@ -32,7 +32,7 @@ export default function PrestacaoContas() {
   const [dataInicio, setDataInicio] = useState('');
   const [dataFim, setDataFim] = useState('');
 
-  const { data, isLoading, refetch } = useQuery<PrestacaoContasResponse>({
+  const { data, isLoading} = useQuery<PrestacaoContasResponse>({
     queryKey: ['prestacao-contas', clinicaId, dataInicio, dataFim],
     queryFn: async () => {
       const params = new URLSearchParams({ clinica_id: clinicaId.toString() });
